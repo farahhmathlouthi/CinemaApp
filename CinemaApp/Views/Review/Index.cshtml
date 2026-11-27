@@ -1,0 +1,40 @@
+@model List<Review>
+@{
+    var movie = (Movie)ViewData["Movie"]!;
+    var average = ViewData["Average"] as double?;
+    ViewData["Title"] = "Avis – " + movie.Name;
+}
+
+<h1>Avis : @movie.Name</h1>
+
+<p>
+    Note moyenne :
+    <strong>@(average.HasValue ? average.Value.ToString("0.0") + " / 5" : "aucun avis")</strong>
+</p>
+
+<p>
+    <a asp-action="Create" asp-route-movieId="@movie.Id" class="btn btn-primary">Ajouter un avis</a>
+    <a asp-controller="Movie" asp-action="Index" class="btn btn-secondary">Retour aux films</a>
+</p>
+
+@foreach (var r in Model)
+{
+    <div class="card mb-2">
+        <div class="card-body">
+            <h5 class="card-title">@r.Author – @r.Rating / 5</h5>
+            <p class="card-text">@r.Comment</p>
+            <p class="text-muted small">
+                @r.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                @foreach (var t in r.Tags)
+                {
+                    <span class="badge bg-secondary">@t</span>
+                }
+            </p>
+            <form asp-action="Delete" method="post">
+                <input type="hidden" name="id" value="@r.Id" />
+                <input type="hidden" name="movieId" value="@movie.Id" />
+                <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+            </form>
+        </div>
+    </div>
+}

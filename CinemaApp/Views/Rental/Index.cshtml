@@ -1,0 +1,21 @@
+@model List<RentalListItem>
+@{
+    ViewData["Title"] = "Locations";
+}
+
+<h1>Locations</h1>
+<p><a asp-action="Create" class="btn btn-primary">Nouvelle location</a></p>
+
+<table class="table table-striped">
+    <thead><tr><th>Film</th><th>Client</th><th>Date</th></tr></thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.MovieName</td>
+            <td>@r.CustomerName</td>
+            <td>@r.RentedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+        </tr>
+    }
+    </tbody>
+</table>

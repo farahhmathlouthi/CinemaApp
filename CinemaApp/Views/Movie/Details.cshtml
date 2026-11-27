@@ -1,0 +1,18 @@
+@model Movie
+@{
+    ViewData["Title"] = "Détails du film";
+}
+
+<h1>@Model.Name</h1>
+
+<dl class="row">
+    <dt class="col-sm-2">Genre</dt>
+    <dd class="col-sm-10">@Model.Genre?.Name</dd>
+    <dt class="col-sm-2">Disponible</dt>
+    <dd class="col-sm-10">@(Model.IsAvailable ? "Oui" : "Non")</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Modifier</a>
+<a asp-controller="Review" asp-action="Index" asp-route-movieId="@Model.Id"
+   class="btn btn-info">Voir les avis</a>
+<a asp-action="Index" class="btn btn-secondary">Retour</a>

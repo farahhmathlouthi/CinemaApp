@@ -1,0 +1,33 @@
+@model RentalCreateViewModel
+@{
+    ViewData["Title"] = "Nouvelle location";
+}
+
+<h1>Nouvelle location</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="MovieId" class="form-label">Film</label>
+        <select asp-for="MovieId" asp-items="ViewBag.Movies" class="form-select">
+            <option value="">-- Choisir un film --</option>
+        </select>
+        <span asp-validation-for="MovieId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CustomerId" class="form-label">Client</label>
+        <select asp-for="CustomerId" asp-items="ViewBag.Customers" class="form-select">
+            <option value="">-- Choisir un client --</option>
+        </select>
+        <span asp-validation-for="CustomerId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Louer</button>
+    <a asp-action="Index" class="btn btn-secondary">Retour</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
